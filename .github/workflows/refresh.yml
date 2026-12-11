@@ -1,0 +1,27 @@
+name: Refresh data and rebuild page
+
+on:
+  schedule:
+    - cron: "0 2 1 * *"      # 1st of every month, 02:00 UTC (DOSM updates this data about once a year)
+  workflow_dispatch:           # lets you press "Run workflow" by hand
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python build.py --fetch
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Refresh data and rebuild page"
+          git push

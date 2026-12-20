@@ -4,7 +4,7 @@ An interactive data story built from official Department of Statistics Malaysia 
 
 **Live page:** https://dan1elhak1m.github.io/malaysia-wage-explorer/
 
-<!-- Add a screenshot here after you build: ![Preview](docs/preview.png) -->
+![Preview](docs/preview.png)
 
 ## What it shows
 
